@@ -386,3 +386,11 @@ xz=0^{p-t}1^p\notin L,
 | 160–175 | 等长 0/1 的非正则性，第 7 节 |
 
 补充练习见 [子集构造](./notes/l5-automata/01-subset-construction.md)、[状态消除](./notes/l5-automata/02-regular-expressions-and-elimination.md)、[抽引引理](./notes/l5-automata/03-pumping-lemma.md)。
+
+## 课后习题
+
+- 从「1 的数量与串长成比例」的条件入手，练习用抽引定理证明非正则。[教材 6.2 第二项](https://introtcs.org/public/lec_05_infinite.html#regularno)
+- 处理长度或 1 的个数为 3 的幂的语言，练习挑选见证串和泵次数。[教材 6.3](https://introtcs.org/public/lec_05_infinite.html#nonregex)
+- 混合题。判断每个语言是否正则，分别给出构造或反证。[Princeton CS 487 · Assignment 3 第 1 题 (b)、(d)、(e)](https://www.cs.princeton.edu/courses/archive/fall01/cs487/hw3.pdf#page=1)
+
+本课作业第 6 题另有重复串语言的证明。先尝试处理任意合法分解，做完再看解答。[课程作业 2 第 6 题与参考解答](./作业2_解答.md#q6-用抽引引理证明重复串语言非正则)

@@ -633,3 +633,11 @@ R=\bigcup_{f\in F}R_{sf}^{(m)}.
 手写笔记以 NFA 构造为主，教材还采用表达式限制和动态规划来证明匹配算法；本文选择与课堂图示一致的 NFA 路线，不把两种实现混成同一个算法。原 `w5.pdf` 未包含泵引理；新增材料中的相关内容已整理为[泵引理专题](./notes/l5-automata/03-pumping-lemma.md)。
 
 本笔记的补充重点是：完整转移表、空串边界、星构造的安全入口、状态消除不变式、完整消除例题，以及教材路径递推的准确初值。原始教材与手写 PDF 不随本次笔记上传。
+
+## 课后习题
+
+- 练习 NFA 转 DFA，以及用状态消除把自动机转换成正则表达式。[Princeton COS 487 · Assignment 1 第 1–2 题](https://www.cs.princeton.edu/courses/archive/fall08/cos487/Asn1.pdf#page=1)
+- 从同一个正则表达式出发，依次做 Thompson 构造、子集构造和状态消除。[伊利诺伊大学 ECE 374 · Lab 5 第 5 题](https://courses.grainger.illinois.edu/ece374bl1/fa2026/labs/lab05/#automata-conversions)
+- 为「1 的个数是 4 的倍数」写出正则表达式。[教材 6.2 第一项](https://introtcs.org/public/lec_05_infinite.html#regularno)
+
+专题中另有自测题与参考答案，可用来检查状态消除步骤。[正则表达式与状态消除专题](./notes/l5-automata/02-regular-expressions-and-elimination.md#5-自测与答案)

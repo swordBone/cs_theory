@@ -448,3 +448,12 @@ F:\{0,1\}^*\to\{0,1\}
 8. 理解“可编码对象集合是可数的”这一结论为什么重要。
 9. 理解 specification 和 implementation 的区别。
 10. 理解为什么“程序可数，但布尔函数不可数”暗示不可计算函数必然存在。
+
+## 课后习题
+
+- 证明有限二进制串可以一一编码成自然数。[教材 2.13](https://introtcs.org/public/lec_02_representation.html#naturalsstringsmapex)
+- 用前缀码给可变长的自然数元组编码，并证明可以唯一解码。[教材 2.9](https://introtcs.org/public/lec_02_representation.html#prefix-free-tuples-ex)
+- 证明 Kraft 不等式，练习用定长字符串计数。[教材 2.11](https://introtcs.org/public/lec_02_representation.html#prefix-free-lb)
+- 把任意有限的整数列表单射编码成一个自然数。[教材 2.14](https://introtcs.org/public/lec_02_representation.html#listsinttonumex)
+
+[第 2 章全部习题](https://introtcs.org/public/lec_02_representation.html#exercises)。完成 2.14 后可核对 [仓库双语解答](https://swordbone.github.io/cs_theory/solutions.pdf)。

@@ -626,3 +626,11 @@ A,B\text{ 正则}\quad\Longrightarrow\quad AB\text{ 正则}.
 本文固定字母表，沿用手写笔记的 $`(K,s,F,\delta)`$ 与 $`(K,s,F,\Delta)`$ 记法。DFA 的转移是全函数，NFA 的转移是关系；接受态与“程序立即停机”不是同一概念。更一般的正则表达式、最小化和泵引理留待后续笔记。
 
 可对照 Boaz Barak 的 [Functions with Infinite Domains, Automata, and Regular Expressions](https://introtcs.org/public/lec_05_infinite.html) 中任意长度函数、布尔化和 DFA 的定义；子集构造与连接证明另附参考链接于对应章节。
+
+## 课后习题
+
+- 构造检查指定子串的 DFA，再用积自动机做并和交。[UPC Theory of Computation · PS 1 第 1 题第 1–3 问](https://www.cs.upc.edu/tc/en/PS1.html#all-exercisestots-els-exercicis)
+- 给距串尾固定位置是指定字符的语言设计一个小型 NFA。[Princeton COS 487 · Assignment 1 第 6(a) 题](https://www.cs.princeton.edu/courses/archive/fall08/cos487/Asn1.pdf#page=1)
+- 用自动机证明正则语言对并、交、连接封闭。[教材 6.1 第 1、2、5 问](https://introtcs.org/public/lec_05_infinite.html#closureregex)
+
+另有本课的 NFA 构造题与子集构造题，可先读题干再做。[课程作业 2 题目与参考解答](./作业2_解答.md)

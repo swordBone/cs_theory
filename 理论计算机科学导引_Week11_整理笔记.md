@@ -720,3 +720,12 @@ a=1000,\qquad b=1100,
 - Rice 定理证明区分 $`P(\langle\Omega\rangle)=0`$ 和 1，保留需要取反的情况。教材单调性例子的奇偶值按第 9.5 节更正。
 
 行内数学使用 GitHub 的受保护公式标记，独立公式使用 `math` 围栏。伪代码中的变量名、字符串及程序指令保留代码格式。
+
+## 课后习题
+
+- 证明限步停机问题 TIMEDHALT 可计算，检验是否掌握有限模拟。[教材 9.2](https://introtcs.org/public/lec_08_uncomputability.html#timedhalt)
+- 用具体归约证明「程序是否计算奇偶函数」不可判定，题目要求不用 Rice 定理。[教材 9.6](https://introtcs.org/public/lec_08_uncomputability.html#paritythmex)
+- 证明判定两台图灵机是否功能等价不可计算，练习从已知难问题构造输入。[教材 9.7](https://introtcs.org/public/lec_08_uncomputability.html#TMequivex)
+- 从部分函数版 Rice 定理推到识别语言的版本，可先做 9.10 的前两问。[教材 9.11](https://introtcs.org/public/lec_08_uncomputability.html#ricestandardex)
+
+[教材 9.10 可识别性练习](https://introtcs.org/public/lec_08_uncomputability.html#recursiveenumerableex) · [第 9 章全部习题](https://introtcs.org/public/lec_08_uncomputability.html#exercises)

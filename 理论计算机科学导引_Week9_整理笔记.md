@@ -898,3 +898,11 @@ S\to0S1\mid T,\qquad T\to1T\mid\epsilon.
 课件中的桌面、空白、无信号画面及重复书写过程已略去。原 PPTX 的第 159、226 页引用的图片资源缺失；相关的封闭性和抽引定理板书在前后页及后续回看页仍有展示，本文依据这些可见内容整理，不把缺页内容当作已读取。
 
 本文补全了课堂略写的长串压栈与空动作拆分、两方向归纳证明、抽引定理的最小树论证及后缀闭包构造；“与正则语言求交封闭”和若干例子作为补充。交集反例明确了正整数范围，以排除二元字母表中空块合并造成的歧义。
+
+## 课后习题
+
+- 证明空栈接受的 PDA 与 CFG 等价，再逐项判断 CFL 的封闭性。[Princeton CS 487 · Assignment 4 第 2、4 题](https://www.cs.princeton.edu/courses/archive/fall01/cs487/hw4.pdf#page=1)
+- 用文法或 PDA 构造证明并、反转、连接保持上下文无关性。[教材 10.1 第 1、4、5 问](https://introtcs.org/public/lec_08a_restricted_models.html#closurecfgex)
+- 用 CFL 抽引定理处理串长为 2 的幂的语言。[教材 10.2](https://introtcs.org/public/lec_08a_restricted_models.html#noncontextfreeex)
+
+想继续练习前缀闭包与等长连接，可以先做本课作业 3 的第 3、4 题。[课程作业 3 题目与参考解答](./作业3_解答.md)

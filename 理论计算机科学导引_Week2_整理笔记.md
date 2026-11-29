@@ -762,3 +762,13 @@ f(u,v)=\mathrm{LOOKUP}_{n-k}(G(v),u).
 补充推导可与 Boaz Barak 的 [Syntactic Sugar, and Computing Every Function](https://introtcs.org/public/lec_03a_computing_every_function.html) 对照。第 7.3 节采用逐层共享所有小函数的证明，因此参数选择与逐个独立构造小函数的版本有所不同。
 
 下一周：[Week 3 整理笔记](./理论计算机科学导引_Week3_整理笔记.md)，讨论规模下界、层级定理以及通用求值器。
+
+## 课后习题
+
+- 逐门验证由四个 NAND 门构成的选择器，对照本笔记第 10.3 节。[教材 4.2](https://introtcs.org/public/lec_03a_computing_every_function.html#mux-ex)
+- 构造半加器和全加器，分别数一数 NAND 门。[教材 4.5](https://introtcs.org/public/lec_03a_computing_every_function.html#halffulladderex)
+- 写一个生成定长加法程序的算法，再分析它生成的 NAND 指令数。[教材 4.6](https://introtcs.org/public/lec_03a_computing_every_function.html#addition-ex)
+- 把两个单输出电路合成一个双输出电路，练习第 7.3 节的多输出推广。[教材 4.9 第 1 问](https://introtcs.org/public/lec_03a_computing_every_function.html#mult-bit-ex)
+- 进阶题。用线性数量的 NAND 门计算多数函数。[教材 3.14](https://introtcs.org/public/lec_03_computation.html#majwithNAND)
+
+[第 3 章全部习题](https://introtcs.org/public/lec_03_computation.html#exercises) · [第 4 章全部习题](https://introtcs.org/public/lec_03a_computing_every_function.html#exercises)。3.14 可在做完后核对 [仓库双语解答](https://swordbone.github.io/cs_theory/solutions.pdf)。

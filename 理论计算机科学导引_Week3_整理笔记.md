@@ -598,3 +598,12 @@ O(s^2)+O(s)+O(s^2\log s)+O(s^2\log s)+O(s)
 为使证明完整，本文补充了定长填充、编码参数条件、无效编码处理、模拟不变式和具体门数核算。层级定理的序列终点写为 $`2^n`$；求值器初始化应遍历 `n` 个输入，最终输出才遍历 `m` 个位置。
 
 可对照 Boaz Barak 的 [Code as Data, Data as Code](https://introtcs.org/public/lec_04_code_and_data.html) 中的程序计数、规模层级定理与通用程序部分。本文沿用手写笔记的输出编号 `n,...,n+m-1`，与某些教材版本把输出放在变量表末端的约定不同，只要编码与求值器一致即可。
+
+## 课后习题
+
+- 辨析有界通用求值器的规模和输入编码。[教材 5.1](https://introtcs.org/public/lec_04_code_and_data.html#reading-comp)
+- 读一组 NAND-CIRC 三元组，逐行求值，写出八组输入的结果并归纳程序计算的函数。[第 5 章习题区，页内查找 5.9](https://introtcs.org/public/lec_04_code_and_data.html#exercises)
+- 把规模层级论证推广到多输出函数。[教材 5.5](https://introtcs.org/public/lec_04_code_and_data.html#sizehiearchyex)
+- 进阶题。用更紧凑的电路编码改进计数上界。[教材 5.6](https://introtcs.org/public/lec_04_code_and_data.html#efficientrepresentationex)
+
+做完 5.1 或 5.9 后可核对 [仓库双语解答](https://swordbone.github.io/cs_theory/solutions.pdf)。

@@ -684,3 +684,12 @@ NAND-TM 原生只能访问 `A[i]`，不能直接在一条 NAND 指令中使用�
 第 43 页的图片资源缺失；运行规则在第 44–52 页继续展开，因此本文据可见的相邻页面整理该算法。第 1–4 页为留白或上一段残余，第 275–277 页为无信号及桌面画面，未计入正式课程内容。
 
 逐位取反、自测题、INC 的不变式证明、双向模拟的初始化与输出整理、程序计数器快照及二维数组配对公式是为补全板书而加入的解释。符号排版统一使用数学环境；代码中的下划线保留为实际标识符，不当作公式下标处理。
+
+## 课后习题
+
+- 用图灵机或 NAND-TM 描述加一、加法等可计算函数的实现。[教材 7.2](https://introtcs.org/public/lec_06_loops.html#computable)
+- 练习从高级描述生成没有语法糖的 NAND-TM 多数程序。[教材 7.1](https://introtcs.org/public/lec_06_loops.html#majoritynandtm)
+- 给出双带与单带图灵机的双向模拟，说明怎样记录两个读写头。[教材 7.4](https://introtcs.org/public/lec_06_loops.html#twotapeex)
+- 证明二维下标的配对编码是单射，并练习用 NAND-TM 编码和解码。[教材 8.3](https://introtcs.org/public/lec_07_other_models.html#pair-ex)
+
+[第 7 章全部习题](https://introtcs.org/public/lec_06_loops.html#exercises) · [第 8 章全部习题](https://introtcs.org/public/lec_07_other_models.html#exercises)

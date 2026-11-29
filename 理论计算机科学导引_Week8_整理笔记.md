@@ -413,3 +413,11 @@ L(P)=L(G).
 | 210–262 | CFG 转 PDA、匹配栈顶符号 |
 
 末尾无信号、桌面页面未作为课程内容。本文对课件补足的重点是：明确栈顶方向与空串匹配语义、区分存在性和所有分支的不变式，以及 CFG→PDA 的两个包含方向。
+
+## 课后习题
+
+- 构造回文语言的 CFG，并给出指定字符串的推导和语法树。[Princeton CS 487 · Assignment 3 第 3(a)、(b) 题](https://www.cs.princeton.edu/courses/archive/fall01/cs487/hw3.pdf#page=1)
+- 练习用栈检验计数约束、嵌套匹配，以及构造等价 PDA。可用题页中的测试串检查手画的状态图。[Ursinus CS 373 · HW 5 第 2.1、2.2、2.4 题](https://ursinus-cs373-f2023.github.io/CoursePage/Assignments/HW5_CFGs/)
+- 进阶题。说明有嵌套条件语句的语言为何能用 CFG 描述。[教材 10.3 第 2 问](https://introtcs.org/public/lec_08a_restricted_models.html#proglanguagecfgex)
+
+本课作业 3 的第 1、2 题也适合复习 CFG 和 PDA 的构造。[课程作业 3 题目与参考解答](./作业3_解答.md)
