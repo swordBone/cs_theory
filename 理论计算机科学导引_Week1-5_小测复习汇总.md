@@ -228,11 +228,11 @@ T(0)=O(1),\qquad T(k)=O(2^{2^k}).
 k=\left\lfloor\log(n-\log n)\right\rfloor.
 ```
 
-于是 $`(n-\log n)/2<2^k\le n-\log n`$，并且 $`\log n\le n/2`$，故
+于是 $`(n-\log n)/2\lt 2^k\le n-\log n`$，并且 $`\log n\le n/2`$，故
 
 ```math
 2^{2^k}\le\frac{2^n}{n},\qquad
-2^{n-k}<\frac{2^{n+1}}{n-\log n}\le\frac{4\cdot2^n}{n}.
+2^{n-k}\lt \frac{2^{n+1}}{n-\log n}\le\frac{4\cdot2^n}{n}.
 ```
 
 因此单输出总规模为 $`O(2^n/n)`$。`m` 个输出共享函数库、各做一次选择，总计 $`O(m2^n/n)`$。有限个小 `n` 可吸收到常数中。
@@ -272,7 +272,7 @@ L=3s\lceil\log(3s)\rceil=O(s\log s).
 \lvert\mathrm{SIZE}_n(s_0)\rvert
 &\le2^{3s_0\lceil\log(3s_0)\rceil}\\
 &\le2^{10s_0\log s_0}\\
-&<2^{10s_0n}\\
+&\lt 2^{10s_0n}\\
 &\le2^{2^n}.
 \end{aligned}
 ```
@@ -286,7 +286,7 @@ L=3s\lceil\log(3s)\rceil=O(s\log s).
 充分大的 `n` 下，对整数预算
 
 ```math
-10n<s<\frac{2^n}{10n},
+10n\lt s\lt \frac{2^n}{10n},
 ```
 
 证明 $`\mathrm{SIZE}_n(s)\subsetneq\mathrm{SIZE}_n(s+10n)`$。
@@ -341,8 +341,8 @@ s\times O(s\log s)=O(s^2\log s).
 ```math
 \mathrm{bf}(x,i,c)=
 \begin{cases}
-f(x)_i,&c=0\text{ 且 }i<\lvert f(x)\rvert,\\
-1,&c=1\text{ 且 }i<\lvert f(x)\rvert,\\
+f(x)_i,&c=0\text{ 且 }i\lt \lvert f(x)\rvert,\\
+1,&c=1\text{ 且 }i\lt \lvert f(x)\rvert,\\
 0,&i\ge\lvert f(x)\rvert.
 \end{cases}
 ```
@@ -613,7 +613,7 @@ k=\lfloor\log(16-4)\rfloor=3.
 
 ### 7. 下界与层级
 
-先将预算取为 $`s_0=\lfloor2^n/(10n)\rfloor`$，对充分大的 `n` 用 $`2^{10s_0\log s_0}<2^{2^n}`$ 保证存在难函数。层级证明从恒零出发逐项改成难函数，取第一次超过预算的项；它前一项在预算内、改一项额外至多 `10n` 门即可。最小性的论证不依赖其他步骤的规模是上升还是下降。
+先将预算取为 $`s_0=\lfloor2^n/(10n)\rfloor`$，对充分大的 `n` 用 $`2^{10s_0\log s_0}\lt 2^{2^n}`$ 保证存在难函数。层级证明从恒零出发逐项改成难函数，取第一次超过预算的项；它前一项在预算内、改一项额外至多 `10n` 门即可。最小性的论证不依赖其他步骤的规模是上升还是下降。
 
 ### 8. 布尔化
 

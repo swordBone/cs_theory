@@ -501,7 +501,13 @@ $\delta m2^n/n$。
 \[
  s=\left\lfloor\delta\frac{m2^n}{n}\right\rfloor.
 \]
-当 $n$ 充分大时，对所有 $1\le m\le2^n$，都有 $s\ge\max\{n,m,2\}$。
+取充分大的 $n$，使 $n\ge2$ 且 $2^n/(40n)\ge n$。
+由于 $m\ge1$，有
+\[
+ s=\left\lfloor\frac{m2^n}{40n}\right\rfloor
+ \ge mn\ge\max\{n,m,2\}.
+\]
+这一选择对所有 $1\le m\le2^n$ 同时成立。
 另一方面，$s\le m2^n\le2^{2n}$，所以 $\log s\le2n$。于是
 \[
  10s\log s
@@ -818,6 +824,9 @@ padded length $N$. In particular, a tie when $n$ is even must produce $0$.
 \textbf{Statement (c) is false.} Statements (a) and (b) are true.
 The evaluator receives the description of a NAND-CIRC program and
 must compute its output when all of the program's inputs are $1$.
+Correctness is required on valid program encodings; behavior on invalid
+encodings may be arbitrary. The evaluator may depend on the length
+parameter, but must handle every valid program of that length.
 
 \subsection*{(a) Tuple encoding: the cubic bound is valid}
 A program of $s$ lines mentions at most $O(s)$ distinct variables.
@@ -1072,8 +1081,14 @@ Take $\delta=1/40$ and let
 \[
  s=\left\lfloor\delta\frac{m2^n}{n}\right\rfloor.
 \]
-For all sufficiently large $n$, uniformly over $1\le m\le2^n$,
-we have $s\ge\max\{n,m,2\}$. Also
+Choose $n$ sufficiently large that $n\ge2$ and $2^n/(40n)\ge n$.
+For every $m\ge1$, this gives
+\[
+ s=\left\lfloor\frac{m2^n}{40n}\right\rfloor
+ \ge mn\ge\max\{n,m,2\}.
+\]
+Thus the required lower bound on $s$ holds uniformly over $1\le m\le2^n$.
+Also
 $s\le m2^n\le2^{2n}$, so $\log s\le2n$. Consequently,
 \[
  10s\log s\le20\delta m2^n=\frac12m2^n<m2^n.

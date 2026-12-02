@@ -77,7 +77,7 @@ f(x)_i,&c=0\text{ 且 }i\lt |f(x)|,\\
 
 ### 2.3 从计算 f 的程序得到计算 bf 的程序
 
-若 `P(x)` 计算 `f(x)`，则可以写：
+若 `P(x)` 计算 `f(x)`，则可以写成下面的程序。以下 `x` 和 `P(x)` 都是 Python 二进制字符串，`i` 是非负整数，`c` 是整数 0 或 1；`BF` 返回整数 0 或 1：
 
 ```python
 def BF(x, i, c):
@@ -85,7 +85,7 @@ def BF(x, i, c):
     if i >= len(y):
         return 0
     if c == 0:
-        return y[i]
+        return int(y[i])
     return 1
 ```
 
@@ -100,9 +100,9 @@ def compute_f(x):
     result = []
     i = 0
     while BF(x, i, 1) == 1:
-        result.append(BF(x, i, 0))
+        result.append(str(BF(x, i, 0)))
         i += 1
-    return result
+    return "".join(result)
 ```
 
 设 $`\ell=|f(x)|`$。证明如下：
