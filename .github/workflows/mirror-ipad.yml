@@ -1,0 +1,230 @@
+name: Sync iPad Obsidian & PDF to China Mirror
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.md'
+      - '习题解答_2_3_5章.tex'
+      - 'scripts/ipad-sync/**'
+      - '.github/workflows/mirror-ipad.yml'
+  workflow_dispatch:
+    inputs:
+      rebuild_latex:
+        description: 'Force rebuild 习题解答_2_3_5章.tex with XeLaTeX'
+        type: boolean
+        default: false
+      squash_history:
+        description: 'Squash mirror repo into a single latest commit to save space (force push)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-ipad-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  detect-changes:
+    name: Detect LaTeX changes
+    runs-on: ubuntu-latest
+    outputs:
+      latex_changed: ${{ steps.check.outputs.latex_changed }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check whether .tex changed
+        id: check
+        shell: bash
+        run: |
+          if [ "${{ inputs.rebuild_latex }}" = "true" ]; then
+            echo "latex_changed=true" >> "$GITHUB_OUTPUT"
+          elif git rev-parse HEAD~1 >/dev/null 2>&1 && git diff --name-only HEAD~1 HEAD -- '习题解答_2_3_5章.tex' | grep -q .; then
+            echo "latex_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "latex_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-latex:
+    name: Compile XeLaTeX solutions (when .tex changed)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.latex_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compile bilingual solutions
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: '习题解答_2_3_5章.tex'
+          texlive_version: '2026'
+          latexmk_use_xelatex: true
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=solutions
+
+      - name: Upload compiled solutions PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-solutions-pdf
+          path: solutions.pdf
+          retention-days: 1
+
+  build-and-mirror:
+    name: Build Obsidian vault & PDFs and push to China mirror
+    needs: [detect-changes, build-latex]
+    if: always() && (needs.build-latex.result == 'success' || needs.build-latex.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Chinese fonts for PDF rendering
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
+          fc-cache -f
+
+      - name: Install PDF build dependencies
+        working-directory: scripts/ipad-sync
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Convert Markdown notes to Obsidian vault
+        shell: bash
+        run: |
+          python3 scripts/ipad-sync/convert_obsidian.py \
+            --source . \
+            --output dist/mirror/obsidian \
+            --clean
+
+      - name: Render per-note PDFs and combined full-book PDF
+        shell: bash
+        env:
+          SOURCE_REPO: ${{ github.repository }}
+        run: |
+          node scripts/ipad-sync/build_pdfs.mjs \
+            --input dist/mirror/obsidian \
+            --output dist/mirror/pdf \
+            --manifest dist/pdf-manifest.json \
+            --commit "${GITHUB_SHA:0:7}"
+
+      - name: Download freshly compiled LaTeX PDF (if built in this run)
+        if: needs.build-latex.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: compiled-solutions-pdf
+          path: dist/latex
+
+      - name: Include bilingual XeLaTeX solutions PDF
+        id: solutions
+        shell: bash
+        run: |
+          TARGET="dist/mirror/pdf/习题解答_2_3_5章.pdf"
+          if [ -f dist/latex/solutions.pdf ]; then
+            cp dist/latex/solutions.pdf "$TARGET"
+            echo "solutions_rel=pdf/习题解答_2_3_5章.pdf" >> "$GITHUB_OUTPUT"
+          elif curl -fsSL --retry 3 "https://swordbone.github.io/cs_theory/solutions.pdf" -o "$TARGET"; then
+            echo "Fetched latest published solutions.pdf from GitHub Pages"
+            echo "solutions_rel=pdf/习题解答_2_3_5章.pdf" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch solutions.pdf; continuing without it."
+            rm -f "$TARGET"
+            echo "solutions_rel=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate mirror root README
+        shell: bash
+        run: |
+          python3 scripts/ipad-sync/generate_mirror_readme.py \
+            --manifest dist/pdf-manifest.json \
+            --output dist/mirror/README.md \
+            --solutions-pdf "${{ steps.solutions.outputs.solutions_rel }}"
+
+      - name: Upload built iPad bundle as Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipad-notes-bundle
+          path: dist/mirror
+          retention-days: 14
+
+      - name: Push to domestic Git mirror (Gitee / CNB)
+        shell: bash
+        env:
+          MIRROR_REPO_URL: ${{ secrets.MIRROR_REPO_URL }}
+          MIRROR_USERNAME: ${{ secrets.MIRROR_USERNAME }}
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          MIRROR_BRANCH: ${{ vars.MIRROR_BRANCH || 'main' }}
+          SQUASH_HISTORY: ${{ inputs.squash_history || 'false' }}
+        run: |
+          if [ -z "$MIRROR_REPO_URL" ] || [ -z "$MIRROR_TOKEN" ]; then
+            echo "::notice::MIRROR_REPO_URL or MIRROR_TOKEN secret is not configured yet. Skipping mirror push (artifact ipad-notes-bundle is still available)."
+            exit 0
+          fi
+
+          # Strip leading https:// or http:// to assemble authenticated push URL safely
+          PROTO="${MIRROR_REPO_URL%%://*}"
+          HOST_PATH="${MIRROR_REPO_URL#*://}"
+          AUTH_USER="${MIRROR_USERNAME:-oauth2}"
+          AUTH_URL="${PROTO}://${AUTH_USER}:${MIRROR_TOKEN}@${HOST_PATH}"
+
+          WORK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$WORK_DIR"' EXIT
+
+          if [ "$SQUASH_HISTORY" = "true" ]; then
+            git init -b "$MIRROR_BRANCH" "$WORK_DIR"
+          else
+            if ! git clone --depth=2 --branch "$MIRROR_BRANCH" "$AUTH_URL" "$WORK_DIR" 2>/dev/null; then
+              echo "Mirror repo is empty or has no $MIRROR_BRANCH branch yet; initializing fresh $MIRROR_BRANCH branch."
+              git init -b "$MIRROR_BRANCH" "$WORK_DIR"
+              git -C "$WORK_DIR" remote add origin "$AUTH_URL"
+            fi
+          fi
+
+          # Clean all top-level mirror content while keeping .git intact
+          # (removes any leftover unconverted files if the mirror was initially imported from GitHub)
+          find "$WORK_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -R dist/mirror/. "$WORK_DIR/"
+
+          cd "$WORK_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync to mirror repository."
+            exit 0
+          fi
+
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          git commit -m "sync: update iPad Obsidian & PDF notes (${SHORT_SHA})"
+
+          if [ "$SQUASH_HISTORY" = "true" ]; then
+            git remote add origin "$AUTH_URL" 2>/dev/null || git remote set-url origin "$AUTH_URL"
+            git push --force origin "$MIRROR_BRANCH"
+          else
+            git push origin "$MIRROR_BRANCH"
+          fi
+          echo "Successfully synced iPad notes to domestic mirror (branch: $MIRROR_BRANCH)!"

@@ -1,0 +1,16 @@
+{
+  "name": "cs-theory-ipad-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build iPad-friendly PDFs (per-note + full combined book) from converted Markdown notes",
+  "scripts": {
+    "build-pdf": "node build_pdfs.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "mermaid": "^11.4.1",
+    "puppeteer-core": "^23.11.1"
+  }
+}

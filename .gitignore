@@ -1,0 +1,3 @@
+dist/
+scripts/ipad-sync/node_modules/
+.DS_Store
