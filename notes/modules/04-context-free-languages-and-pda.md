@@ -220,6 +220,6 @@ A=\{0^i1^i0^k:i,k\ge1\},\qquad B=\{0^i1^j0^j:i,j\ge1\}.
 
 - 原周笔记：[Week 8](../../理论计算机科学导引_Week8_整理笔记.md) · [Week 9](../../理论计算机科学导引_Week9_整理笔记.md)（含全部原始教材第 10 章及 Princeton/Ursinus 习题链接）。
 - 实战作业：[作业 3 解答](../../作业3_解答.md)（前缀计数约束 CFG、二倍计数 PDA、前缀闭包与正则语言等长连接）。
-- 后续衔接：[Week 10：图灵机与 NAND-TM](../../理论计算机科学导引_Week10_整理笔记.md) · [Week 11：通用图灵机、停机问题与 Rice 定理](../../理论计算机科学导引_Week11_整理笔记.md)。
+- 后续衔接：[模块五：图灵机、不可计算性与哥德尔不完备定理（Week 10–12）](./05-turing-machines-and-computability.md)（对应 [Week 10](../../理论计算机科学导引_Week10_整理笔记.md) · [Week 11](../../理论计算机科学导引_Week11_整理笔记.md) 与 `w12.pptx`）。
 
-[返回模块总览](./README.md) · [上一模块：模块三 正则语言与有限自动机（Week 4–7）](./03-regular-languages-and-automata.md) · [返回仓库目录](../../README.md)
+[返回模块总览](./README.md) · [上一模块：模块三 正则语言与有限自动机（Week 4–7）](./03-regular-languages-and-automata.md) · [下一模块：模块五 图灵机与不可计算性（Week 10–12）](./05-turing-machines-and-computability.md)

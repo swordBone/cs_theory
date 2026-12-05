@@ -13,14 +13,15 @@
   - `pdf/`：自动排版的全套笔记合集 PDF（带封面与 PDF 书签目录）、17 份按周分册 PDF 及双语习题解答 `习题解答_2_3_5章.pdf`，适合导入 GoodNotes / Notability / 苹果图书手写批注。
 - 同步脚本与配置说明见 [scripts/ipad-sync/README.md](./scripts/ipad-sync/README.md)，由 [Sync iPad Obsidian & PDF to China Mirror](https://github.com/swordBone/cs_theory/actions/workflows/mirror-ipad.yml) 在推送 `main` 时自动构建。
 
-## 按知识模块复习（Week 1–9 四大块）
+## 按知识模块复习（Week 1–12 五大块）
 
-将第 1–9 周按知识体系整合为 4 篇连贯模块笔记（去重衔接并保留全部完整证明与例题，原有按周笔记保持不变）。总览见 [Week 1–9 模块总览](./notes/modules/README.md)：
+将第 1–12 周按知识体系整合为 5 篇连贯模块笔记（去重衔接并保留全部完整证明与例题，原有按周笔记保持不变）。总览见 [Week 1–12 模块总览](./notes/modules/README.md)：
 
 - [模块一：编码、前缀码与可数性（Week 1）](./notes/modules/01-encoding-and-countability.md)：表示方案、前缀码单射定理、$`\{0,1\}^*`$ 可数与不可计算函数存在性。
 - [模块二：有限计算与布尔电路（Week 2–3）](./notes/modules/02-boolean-circuits-and-size.md)：NAND 完备性、LOOKUP、$`O(m2^n/n)`$ 上界、计数法下界、规模层级定理与通用求值器 `EVAL`。
 - [模块三：正则语言与有限自动机（Week 4–7）](./notes/modules/03-regular-languages-and-automata.md)：布尔化、DFA/NFA 与子集构造、封闭性、正则表达式互转（Thompson/状态消除/路径递推）与正则抽引定理。
 - [模块四：上下文无关语言与下推自动机（Week 8–9）](./notes/modules/04-context-free-languages-and-pda.md)：PDA（含奇偶回文规则与推导）、CFG、双向等价完整证明、CFL 封闭性、后缀闭包与 CFL 抽引定理。
+- [模块五：图灵机、不可计算性与哥德尔不完备定理（Week 10–12）](./notes/modules/05-turing-machines-and-computability.md)：TM 与 NAND-TM 等价、通用图灵机、对角化与 `HALT`、归约与 Rice 定理完整证明、Quine 与 Kleene 递归定理（`MINI`）、哥德尔不完备定理与量化整数命题。
 
 ## 小测复习
 
