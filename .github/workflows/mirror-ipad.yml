@@ -6,7 +6,7 @@ on:
     paths:
       - '**.md'
       - '习题解答_2_3_5章.tex'
-      - 'scripts/ipad-sync/**'
+      - 'scripts/**'
       - '.github/workflows/mirror-ipad.yml'
   workflow_dispatch:
     inputs:
@@ -34,7 +34,7 @@ jobs:
       latex_changed: ${{ steps.check.outputs.latex_changed }}
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -59,12 +59,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
 
       - name: Compile bilingual solutions
-        uses: xu-cheng/latex-action@v4
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
         with:
           root_file: '习题解答_2_3_5章.tex'
           texlive_version: '2026'
@@ -72,7 +72,7 @@ jobs:
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=solutions
 
       - name: Upload compiled solutions PDF
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: compiled-solutions-pdf
           path: solutions.pdf
@@ -86,12 +86,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
 
@@ -107,10 +107,14 @@ jobs:
         shell: bash
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --no-audit --no-fund
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
+
+      - name: Run repository quality gate before syncing
+        shell: bash
+        run: node scripts/check_notes.mjs
 
       - name: Convert Markdown notes to Obsidian vault
         shell: bash
@@ -118,6 +122,7 @@ jobs:
           python3 scripts/ipad-sync/convert_obsidian.py \
             --source . \
             --output dist/mirror/obsidian \
+            --source-repo "${{ github.repository }}" \
             --clean
 
       - name: Render per-note PDFs and combined full-book PDF
@@ -133,7 +138,7 @@ jobs:
 
       - name: Download freshly compiled LaTeX PDF (if built in this run)
         if: needs.build-latex.result == 'success'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
           name: compiled-solutions-pdf
           path: dist/latex
@@ -164,7 +169,7 @@ jobs:
             --solutions-pdf "${{ steps.solutions.outputs.solutions_rel }}"
 
       - name: Upload built iPad bundle as Actions artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ipad-notes-bundle
           path: dist/mirror
@@ -176,7 +181,7 @@ jobs:
           MIRROR_REPO_URL: ${{ secrets.MIRROR_REPO_URL }}
           MIRROR_USERNAME: ${{ secrets.MIRROR_USERNAME }}
           MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
-          MIRROR_BRANCH: ${{ vars.MIRROR_BRANCH || 'main' }}
+          MIRROR_BRANCH: ${{ vars.MIRROR_BRANCH }}
           SQUASH_HISTORY: ${{ inputs.squash_history || 'false' }}
         run: |
           if [ -z "$MIRROR_REPO_URL" ] || [ -z "$MIRROR_TOKEN" ]; then
@@ -184,27 +189,42 @@ jobs:
             exit 0
           fi
 
-          # Strip leading https:// or http:// to assemble authenticated push URL safely
-          PROTO="${MIRROR_REPO_URL%%://*}"
-          HOST_PATH="${MIRROR_REPO_URL#*://}"
-          AUTH_USER="${MIRROR_USERNAME:-oauth2}"
-          AUTH_URL="${PROTO}://${AUTH_USER}:${MIRROR_TOKEN}@${HOST_PATH}"
-
           WORK_DIR="$(mktemp -d)"
-          trap 'rm -rf "$WORK_DIR"' EXIT
+          ASKPASS_SCRIPT="$(mktemp)"
+          trap 'rm -rf "$WORK_DIR" "$ASKPASS_SCRIPT"' EXIT
+
+          # Provide credentials via GIT_ASKPASS so tokens never enter .git/config or process argv
+          cat <<'EOF' > "$ASKPASS_SCRIPT"
+          #!/usr/bin/env bash
+          case "$1" in
+            *Username*) printf '%s\n' "${MIRROR_USERNAME:-oauth2}" ;;
+            *Password*) printf '%s\n' "$MIRROR_TOKEN" ;;
+          esac
+          EOF
+          chmod 700 "$ASKPASS_SCRIPT"
+          export GIT_ASKPASS="$ASKPASS_SCRIPT"
+          export GIT_TERMINAL_PROMPT=0
+
+          # Auto-detect remote default branch when MIRROR_BRANCH variable is not explicitly set
+          TARGET_BRANCH="$MIRROR_BRANCH"
+          if [ -z "$TARGET_BRANCH" ]; then
+            DETECTED="$(git ls-remote --symref "$MIRROR_REPO_URL" HEAD 2>/dev/null | awk '/^ref:/ {sub("refs/heads/", "", $2); print $2; exit}')"
+            TARGET_BRANCH="${DETECTED:-main}"
+          fi
+          echo "Target mirror branch: $TARGET_BRANCH"
 
           if [ "$SQUASH_HISTORY" = "true" ]; then
-            git init -b "$MIRROR_BRANCH" "$WORK_DIR"
+            git init -b "$TARGET_BRANCH" "$WORK_DIR"
+            git -C "$WORK_DIR" remote add origin "$MIRROR_REPO_URL"
           else
-            if ! git clone --depth=2 --branch "$MIRROR_BRANCH" "$AUTH_URL" "$WORK_DIR" 2>/dev/null; then
-              echo "Mirror repo is empty or has no $MIRROR_BRANCH branch yet; initializing fresh $MIRROR_BRANCH branch."
-              git init -b "$MIRROR_BRANCH" "$WORK_DIR"
-              git -C "$WORK_DIR" remote add origin "$AUTH_URL"
+            if ! git clone --depth=2 --branch "$TARGET_BRANCH" "$MIRROR_REPO_URL" "$WORK_DIR" 2>/dev/null; then
+              echo "Mirror repo is empty or has no $TARGET_BRANCH branch yet; initializing fresh $TARGET_BRANCH branch."
+              git init -b "$TARGET_BRANCH" "$WORK_DIR"
+              git -C "$WORK_DIR" remote add origin "$MIRROR_REPO_URL"
             fi
           fi
 
           # Clean all top-level mirror content while keeping .git intact
-          # (removes any leftover unconverted files if the mirror was initially imported from GitHub)
           find "$WORK_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
           cp -R dist/mirror/. "$WORK_DIR/"
 
@@ -222,9 +242,8 @@ jobs:
           git commit -m "sync: update iPad Obsidian & PDF notes (${SHORT_SHA})"
 
           if [ "$SQUASH_HISTORY" = "true" ]; then
-            git remote add origin "$AUTH_URL" 2>/dev/null || git remote set-url origin "$AUTH_URL"
-            git push --force origin "$MIRROR_BRANCH"
+            git push --force origin "$TARGET_BRANCH"
           else
-            git push origin "$MIRROR_BRANCH"
+            git push origin "$TARGET_BRANCH"
           fi
-          echo "Successfully synced iPad notes to domestic mirror (branch: $MIRROR_BRANCH)!"
+          echo "Successfully synced iPad notes to domestic mirror (branch: $TARGET_BRANCH)!"

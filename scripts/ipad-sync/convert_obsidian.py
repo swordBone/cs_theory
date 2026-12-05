@@ -17,7 +17,10 @@ import shutil
 import sys
 from pathlib import Path
 
+from urllib.parse import quote, unquote
+
 FENCE_OPEN_RE = re.compile(r"^([ \t>]*)([`~]{3,})([^\r\n]*)$")
+MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 
 
 def convert_inline_math(line: str) -> tuple[str, int]:
@@ -167,10 +170,52 @@ def write_obsidian_config(output_root: Path) -> None:
     (output_root / ".gitignore").write_text(gitignore_content, encoding="utf-8")
 
 
+def rewrite_vault_links(
+    content: str,
+    rel_posix: str,
+    source_root: Path,
+    copied_rels: set[str],
+    source_repo: str,
+) -> str:
+    """Rewrite links inside the Obsidian vault so iPad offline users never hit dead or VPN-gated links."""
+    depth = rel_posix.count("/")
+    pdf_prefix = "../" * (depth + 1) + "pdf/"
+    owner, repo = source_repo.split("/", 1)
+
+    # Point GitHub Pages solutions.pdf to the local mirrored PDF alongside obsidian/
+    content = content.replace(
+        f"https://{owner.lower()}.github.io/{repo}/solutions.pdf",
+        f"{pdf_prefix}习题解答_2_3_5章.pdf",
+    )
+
+    cur_dir = Path(rel_posix).parent
+
+    def replace_link(m: re.Match[str]) -> str:
+        label, href = m.group(1), m.group(2).strip()
+        if re.match(r"^(https?:|mailto:|#)", href, re.IGNORECASE):
+            return m.group(0)
+        raw_path, sep, frag = href.partition("#")
+        decoded_path = unquote(raw_path)
+        target_abs = (source_root / cur_dir / decoded_path).resolve()
+        try:
+            target_rel = target_abs.relative_to(source_root).as_posix()
+        except ValueError:
+            return m.group(0)
+        if target_rel in copied_rels:
+            return m.group(0)
+        # File exists in source repo (e.g. .tex, scripts/, .github/) but is not part of obsidian/
+        encoded = "/".join(quote(part, safe="-_.~") for part in target_rel.split("/"))
+        suffix = f"#{frag}" if sep else ""
+        return f"[{label}](https://github.com/{source_repo}/blob/main/{encoded}{suffix})"
+
+    return MD_LINK_RE.sub(replace_link, content)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Convert cs_theory GitHub notes to Obsidian vault")
     parser.add_argument("--source", type=Path, default=Path("."), help="Source repository root")
     parser.add_argument("--output", type=Path, required=True, help="Output Obsidian vault directory")
+    parser.add_argument("--source-repo", type=str, default="swordBone/cs_theory", help="Source GitHub owner/repo")
     parser.add_argument("--clean", action="store_true", help="Clean output directory before writing")
     args = parser.parse_args()
 
@@ -186,6 +231,7 @@ def main() -> int:
         print(f"ERROR: No markdown files found under {source_root}", file=sys.stderr)
         return 1
 
+    copied_rels = {src.relative_to(source_root).as_posix() for src in md_files}
     total_inline = 0
     total_block = 0
     manifest: list[dict[str, object]] = []
@@ -194,14 +240,20 @@ def main() -> int:
         rel = src.relative_to(source_root)
         raw = src.read_text(encoding="utf-8")
         converted, stats = convert_markdown(raw)
+        converted = rewrite_vault_links(
+            converted,
+            rel.as_posix(),
+            source_root,
+            copied_rels,
+            args.source_repo,
+        )
 
-        # Sanity check: no unconverted GitHub inline math or ```math fences outside other code blocks
-        if "$`" in converted or "`$" in converted:
-            # Verify it is not inside a non-math code block
-            stripped = re.sub(r"```[\s\S]*?```", "", converted)
-            if "$`" in stripped or "`$" in stripped:
-                print(f"ERROR: Residual GitHub inline math in {rel}", file=sys.stderr)
-                return 1
+        # Sanity check: no unconverted GitHub inline math or ```math fences outside code blocks/spans
+        stripped = re.sub(r"```[\s\S]*?```", "", converted)
+        stripped = re.sub(r"`[^`\n]+`", "", stripped)
+        if "$`" in stripped or "`$" in stripped:
+            print(f"ERROR: Residual GitHub inline math in {rel}", file=sys.stderr)
+            return 1
         if re.search(r"^```math\b", converted, re.MULTILINE):
             print(f"ERROR: Residual ```math fence in {rel}", file=sys.stderr)
             return 1

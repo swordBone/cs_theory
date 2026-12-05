@@ -1,0 +1,16 @@
+* text=auto
+
+# Keep automation scripts, workflows, and JSON consistently LF across Windows and Linux CI
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+
+# Windows PowerShell scripts work cleanly with CRLF
+*.ps1 text eol=crlf
+
+# Binary outputs
+*.pdf binary

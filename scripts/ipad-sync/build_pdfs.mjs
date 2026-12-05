@@ -468,7 +468,6 @@ function buildHtmlDocument({ title, bodyHtml, katexCssUrl, mermaidScriptUrl, has
       word-break: break-word;
       line-height: 1.48;
       margin: 0.75em 0;
-      break-inside: avoid;
     }
 
     pre code {
@@ -669,11 +668,25 @@ async function renderHtmlToPdf(page, html, pdfPath, headerTitle, tmpDir, hasMerm
     });
   }
 
-  // Ensure fonts are fully loaded before printing
+  // Ensure fonts are fully loaded and auto-scale any overly wide display equations so they never clip
   await page.evaluate(async () => {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
+    const maxWidth = document.body.clientWidth;
+    document.querySelectorAll(".math-block .katex-display > .katex").forEach((katexEl) => {
+      const htmlEl = katexEl.querySelector(".katex-html");
+      if (!htmlEl || htmlEl.children.length === 0) return;
+      const rects = Array.from(htmlEl.children).map((c) => c.getBoundingClientRect());
+      const contentWidth =
+        Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+      if (contentWidth > maxWidth - 4) {
+        const scale = Math.max(0.65, (maxWidth - 4) / contentWidth);
+        katexEl.style.display = "inline-block";
+        katexEl.style.transform = `scale(${scale.toFixed(3)})`;
+        katexEl.style.transformOrigin = "center center";
+      }
+    });
   });
 
   const safeHeader = escapeHtml(headerTitle);

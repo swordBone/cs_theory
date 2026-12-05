@@ -1,0 +1,47 @@
+name: Check Markdown, KaTeX, and Links
+
+on:
+  push:
+    branches: [main, 'improve/**']
+    paths:
+      - '**.md'
+      - 'scripts/**'
+      - '.github/workflows/check-notes.yml'
+  pull_request:
+    paths:
+      - '**.md'
+      - 'scripts/**'
+      - '.github/workflows/check-notes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-notes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate KaTeX formulas, links, tables, and Obsidian export
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Install KaTeX dependency
+        working-directory: scripts/ipad-sync
+        shell: bash
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Run automated repository quality checks
+        shell: bash
+        run: node scripts/check_notes.mjs
