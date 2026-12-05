@@ -906,3 +906,5 @@ S\to0S1\mid T,\qquad T\to1T\mid\epsilon.
 - 用 CFL 抽引定理处理串长为 2 的幂的语言。[教材 10.2](https://introtcs.org/public/lec_08a_restricted_models.html#noncontextfreeex)
 
 想继续练习前缀闭包与等长连接，可以先做本课作业 3 的第 3、4 题。[课程作业 3 题目与参考解答](./作业3_解答.md)
+
+[返回目录](./README.md) · [上一周：Week 8 下推自动机与上下文无关文法](./理论计算机科学导引_Week8_整理笔记.md) · [下一周：Week 10 图灵机与 NAND-TM](./理论计算机科学导引_Week10_整理笔记.md)

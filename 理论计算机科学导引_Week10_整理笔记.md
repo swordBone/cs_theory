@@ -693,3 +693,5 @@ NAND-TM 原生只能访问 `A[i]`，不能直接在一条 NAND 指令中使用�
 - 证明二维下标的配对编码是单射，并练习用 NAND-TM 编码和解码。[教材 8.3](https://introtcs.org/public/lec_07_other_models.html#pair-ex)
 
 [第 7 章全部习题](https://introtcs.org/public/lec_06_loops.html#exercises) · [第 8 章全部习题](https://introtcs.org/public/lec_07_other_models.html#exercises)
+
+[返回目录](./README.md) · [上一周：Week 9 PDA/CFG 等价、CFL 封闭性与抽引定理](./理论计算机科学导引_Week9_整理笔记.md) · [下一周：Week 11 通用图灵机、停机问题与 Rice 定理](./理论计算机科学导引_Week11_整理笔记.md)

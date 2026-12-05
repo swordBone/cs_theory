@@ -729,3 +729,5 @@ a=1000,\qquad b=1100,
 - 从部分函数版 Rice 定理推到识别语言的版本，可先做 9.10 的前两问。[教材 9.11](https://introtcs.org/public/lec_08_uncomputability.html#ricestandardex)
 
 [教材 9.10 可识别性练习](https://introtcs.org/public/lec_08_uncomputability.html#recursiveenumerableex) · [第 9 章全部习题](https://introtcs.org/public/lec_08_uncomputability.html#exercises)
+
+[返回目录](./README.md) · [上一周：Week 10 图灵机与 NAND-TM](./理论计算机科学导引_Week10_整理笔记.md)

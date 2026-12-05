@@ -4,6 +4,15 @@
 
 想按周做题，可以从 [课后习题索引](#内容索引) 进入对应笔记。习题编号按链接所指的教材或课程标注，部分题目需在打开的习题页或 PDF 中按题号查找。
 
+## 国内免梯子镜像与 iPad 离线阅读
+
+如果 iPad 或国内网络环境不便访问 GitHub，可直接访问同步镜像：
+
+- **Gitee 国内镜像（免梯子直连）**：[https://gitee.com/guailiiiiiiii/cs_theory](https://gitee.com/guailiiiiiiii/cs_theory)
+  - `obsidian/`：已将全部 GitHub 数学公式无损转换为标准 `$...$` / `$$...$$` 语法的 Obsidian 离线笔记库（支持 Working Copy / Obsidian Git 一键拉取）。
+  - `pdf/`：自动排版的全套笔记合集 PDF（带封面与 PDF 书签目录）、17 份按周分册 PDF 及双语习题解答 `习题解答_2_3_5章.pdf`，适合导入 GoodNotes / Notability / 苹果图书手写批注。
+- 同步脚本与配置说明见 [scripts/ipad-sync/README.md](./scripts/ipad-sync/README.md)，由 [Sync iPad Obsidian & PDF to China Mirror](https://github.com/swordBone/cs_theory/actions/workflows/mirror-ipad.yml) 在推送 `main` 时自动构建。
+
 ## 小测复习
 
 - [Week 1-5 小测复习汇总](./理论计算机科学导引_Week1-5_小测复习汇总.md)：公式速查、核心证明、构造例题、易错点和 12 道自测题及参考答案。
@@ -84,3 +93,5 @@ GitHub Actions compiles relevant changes on `main` with XeLaTeX and publishes th
 2026-11-16 新增 Week 10 后，复查全仓 17 份 Markdown，共 2,790 处公式，GitHub 预览均已成功渲染。检查中发现 Week 10 输入初始化的分段公式使用直接的小于号时，GitHub 报 `Missing \end{cases}`；改用 `\lt` 后恢复正常。分段公式中的小于关系优先使用该写法，避免本地 TeX 检查通过但网页仍无法显示。
 
 2026-12-02 根据审阅建议完成本地复核：覆盖全仓 18 份 Markdown（含 Week 11、作业解答和 L5 专题），共 3,286 处公式通过 KaTeX 语法检查；99 处仓内链接的目标文件与章节锚点、103 张表格的列数检查通过。已将数学区域内残留的直接小于号统一为 `\lt`。上述结果属于本地检查，本次尚未复查 GitHub 在线预览。双语 LaTeX 解答已用 XeLaTeX/latexmk 编译为 22 页，并核对本次修改涉及页面的公式与排版。
+
+现已将上述校验固化为自动化检查脚本 [scripts/check_notes.mjs](./scripts/check_notes.mjs) 与 GitHub Actions 工作流 [check-notes.yml](./.github/workflows/check-notes.yml)，每次推送与 Pull Request 自动校验全部 KaTeX 公式、禁用语法（数学区直接 `<` 与 `\operatorname`）、仓内链接与章节锚点、表格列数以及 Obsidian 导出一致性。

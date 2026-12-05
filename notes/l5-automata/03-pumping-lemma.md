@@ -160,4 +160,4 @@ p^2\lt p^2+k\le p^2+p\lt (p+1)^2.
 
 写完证明后检查四点：**字符串确实在语言内、长度达到 $`p`$、覆盖所有合法拆分、泵后离开语言的理由明确。**
 
-[返回本组](README.md) · [上一篇：正则表达式与状态消除](02-regular-expressions-and-elimination.md)
+[返回 L5 专题](README.md) · [上一篇：正则表达式与状态消除](02-regular-expressions-and-elimination.md)

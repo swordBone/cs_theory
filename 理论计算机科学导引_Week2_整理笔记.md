@@ -772,3 +772,5 @@ f(u,v)=\mathrm{LOOKUP}_{n-k}(G(v),u).
 - 进阶题。用线性数量的 NAND 门计算多数函数。[教材 3.14](https://introtcs.org/public/lec_03_computation.html#majwithNAND)
 
 [第 3 章全部习题](https://introtcs.org/public/lec_03_computation.html#exercises) · [第 4 章全部习题](https://introtcs.org/public/lec_03a_computing_every_function.html#exercises)。3.14 可在做完后核对 [仓库双语解答](https://swordbone.github.io/cs_theory/solutions.pdf)。
+
+[返回目录](./README.md) · [上一周：Week 1 问题与函数、编码与可数性](./理论计算机科学导引_Week1_整理笔记.md) · [下一周：Week 3 电路规模、计数下界与通用求值](./理论计算机科学导引_Week3_整理笔记.md)

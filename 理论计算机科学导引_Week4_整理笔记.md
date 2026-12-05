@@ -634,3 +634,5 @@ A,B\text{ 正则}\quad\Longrightarrow\quad AB\text{ 正则}.
 - 用自动机证明正则语言对并、交、连接封闭。[教材 6.1 第 1、2、5 问](https://introtcs.org/public/lec_05_infinite.html#closureregex)
 
 另有本课的 NFA 构造题与子集构造题，可先读题干再做。[课程作业 2 题目与参考解答](./作业2_解答.md)
+
+[返回目录](./README.md) · [上一周：Week 3 电路规模、计数下界与通用求值](./理论计算机科学导引_Week3_整理笔记.md) · [下一周：Week 5 正则表达式、状态消除与路径递推](./理论计算机科学导引_Week5_整理笔记.md)

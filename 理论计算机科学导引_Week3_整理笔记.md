@@ -607,3 +607,5 @@ O(s^2)+O(s)+O(s^2\log s)+O(s^2\log s)+O(s)
 - 进阶题。用更紧凑的电路编码改进计数上界。[教材 5.6](https://introtcs.org/public/lec_04_code_and_data.html#efficientrepresentationex)
 
 做完 5.1 或 5.9 后可核对 [仓库双语解答](https://swordbone.github.io/cs_theory/solutions.pdf)。
+
+[返回目录](./README.md) · [上一周：Week 2 布尔电路与 NAND](./理论计算机科学导引_Week2_整理笔记.md) · [下一周：Week 4 变长输入、DFA/NFA 与子集构造](./理论计算机科学导引_Week4_整理笔记.md)

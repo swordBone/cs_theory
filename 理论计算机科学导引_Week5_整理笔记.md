@@ -641,3 +641,5 @@ R=\bigcup_{f\in F}R_{sf}^{(m)}.
 - 为「1 的个数是 4 的倍数」写出正则表达式。[教材 6.2 第一项](https://introtcs.org/public/lec_05_infinite.html#regularno)
 
 专题中另有自测题与参考答案，可用来检查状态消除步骤。[正则表达式与状态消除专题](./notes/l5-automata/02-regular-expressions-and-elimination.md#5-自测与答案)
+
+[返回目录](./README.md) · [上一周：Week 4 变长输入、DFA/NFA 与子集构造](./理论计算机科学导引_Week4_整理笔记.md) · [下一周：Week 6-7 自动机综合例题与抽引定理](./理论计算机科学导引_Week6and7_整理笔记.md)

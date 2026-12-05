@@ -422,3 +422,5 @@ L(P)=L(G).
 - 进阶题。说明有嵌套条件语句的语言为何能用 CFG 描述。[教材 10.3 第 2 问](https://introtcs.org/public/lec_08a_restricted_models.html#proglanguagecfgex)
 
 本课作业 3 的第 1、2 题也适合复习 CFG 和 PDA 的构造。[课程作业 3 题目与参考解答](./作业3_解答.md)
+
+[返回目录](./README.md) · [上一周：Week 6-7 自动机综合例题与抽引定理](./理论计算机科学导引_Week6and7_整理笔记.md) · [下一周：Week 9 PDA/CFG 等价、CFL 封闭性与抽引定理](./理论计算机科学导引_Week9_整理笔记.md)
