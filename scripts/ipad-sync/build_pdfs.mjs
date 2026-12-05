@@ -123,6 +123,13 @@ function extractTitle(markdown, fallbackName) {
 function noteSortKey(relPosix) {
   const base = path.posix.basename(relPosix);
 
+  // 0. Thematic module notes (notes/modules/...)
+  if (relPosix.startsWith("notes/modules/")) {
+    const isReadme = base.toLowerCase() === "readme.md";
+    const num = base.match(/^(\d+)/);
+    return [0, isReadme ? 0 : num ? Number(num[1]) : 50, relPosix];
+  }
+
   // 1. Weekly notes: 理论计算机科学导引_Week<N>..._整理笔记.md
   const weekMatch = base.match(/Week(\d+)(?:and(\d+))?_整理笔记\.md$/i);
   if (weekMatch) {
@@ -135,7 +142,7 @@ function noteSortKey(relPosix) {
     return [2, n ? Number(n[1]) : 99, base];
   }
 
-  // 3. Subdirectory thematic notes (e.g. notes/l5-automata/...)
+  // 3. Other subdirectory thematic notes (e.g. notes/l5-automata/...)
   if (relPosix.includes("/")) {
     const isReadme = base.toLowerCase() === "readme.md";
     const num = base.match(/^(\d+)/);
@@ -163,6 +170,10 @@ function compareSortKeys(a, b) {
 function buildPdfBaseName(relPosix, index) {
   const prefix = String(index + 1).padStart(2, "0");
   const base = path.posix.basename(relPosix, ".md");
+  if (relPosix.startsWith("notes/modules/")) {
+    if (base.toLowerCase() === "readme") return `${prefix}_模块总览_Week1-9.pdf`;
+    return `${prefix}_模块_${base}.pdf`;
+  }
   if (relPosix.startsWith("notes/l5-automata/")) {
     if (base.toLowerCase() === "readme") return `${prefix}_L5专题_目录.pdf`;
     return `${prefix}_L5专题_${base}.pdf`;
