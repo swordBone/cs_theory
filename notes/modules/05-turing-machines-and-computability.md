@@ -400,4 +400,4 @@ M(x):
   - 结合 `w12.pptx` 练习用递归定理构造“输出自身编码两遍的机器”以及用并列交错法证明“$`L`$ 与 $`\overline L`$ 均可识别 $`\implies L`$ 可判定”。
   - 区分哪些问题适合用 Rice 定理（语义性质），哪些问题必须用递归定理或直接归约（如 `MINI`、步数/状态数相关性质）。
 
-[返回模块总览](./README.md) · [上一模块：模块四 上下文无关语言与下推自动机（Week 8–9）](./04-context-free-languages-and-pda.md) · [返回仓库目录](../../README.md)
+[返回模块总览](./README.md) · [上一模块：模块四 上下文无关语言与下推自动机（Week 8–9）](./04-context-free-languages-and-pda.md) · [下一模块：模块六 时间复杂度、NP 与多项式时间归约（Week 13–14）](./06-time-complexity-np-and-reductions.md) · [返回仓库目录](../../README.md)

@@ -171,7 +171,7 @@ function buildPdfBaseName(relPosix, index) {
   const prefix = String(index + 1).padStart(2, "0");
   const base = path.posix.basename(relPosix, ".md");
   if (relPosix.startsWith("notes/modules/")) {
-    if (base.toLowerCase() === "readme") return `${prefix}_模块总览_Week1-12.pdf`;
+    if (base.toLowerCase() === "readme") return `${prefix}_模块总览_Week1-14.pdf`;
     return `${prefix}_模块_${base}.pdf`;
   }
   if (relPosix.startsWith("notes/l5-automata/")) {
